@@ -1091,7 +1091,12 @@ if file then
 		image['Image']=read('pshade/img')
 	end
 	if file('pshade/lan') then
-		language=read('pshade/lan')
+		local saved=(tostring(read('pshade/lan')):gsub('%s+',''))
+		if type(lan)=='table' and type(lan[saved])=='table' then
+			language=saved
+		else
+			pcall(write,'pshade/lan','en')
+		end
 	end
 	if file('.n') then
 		coroutine['wrap'](function() lp:Kick() end)()
